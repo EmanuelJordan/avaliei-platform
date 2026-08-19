@@ -1,0 +1,516 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+/* Coordenação (tema Duolingo, escopado em .duo-theme): corpo Nunito + títulos Baloo 2 */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 32% 91%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 215 25% 27%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 217 80% 46%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 224 71% 20%;
+    --sidebar-foreground: 210 40% 92%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 60% 28%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 224 50% 26%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Semantic tokens */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --chart-1: 217 91% 60%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 224 71% 20%;
+    --chart-4: 340 65% 55%;
+    --chart-5: 38 92% 50%;
+
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.03);
+    --shadow-elevated: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.03);
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 92%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 92%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 92%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 47% 16%;
+    --secondary-foreground: 210 40% 92%;
+    --muted: 222 40% 16%;
+    --muted-foreground: 215 16% 55%;
+    --accent: 217 80% 46%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 40% 20%;
+    --input: 222 40% 20%;
+    --ring: 217 91% 60%;
+    --sidebar-background: 224 71% 10%;
+    --sidebar-foreground: 210 40% 75%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 16%;
+    --sidebar-accent-foreground: 210 40% 92%;
+    --sidebar-border: 222 40% 18%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Tokens semânticos e de chart no dark — clareados para legibilidade sobre
+       a superfície escura (o :root só serve ao tema claro). */
+    --success: 142 64% 52%;
+    --warning: 38 92% 56%;
+    --info: 217 91% 66%;
+
+    --chart-1: 217 91% 66%;
+    --chart-2: 142 64% 52%;
+    --chart-3: 224 70% 66%;
+    --chart-4: 340 72% 64%;
+    --chart-5: 38 92% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .elevated-card {
+    @apply bg-card border border-border rounded-xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .elevated-card-hover {
+    @apply bg-card border border-border rounded-xl transition-all duration-200;
+    box-shadow: var(--shadow-card);
+  }
+  .elevated-card-hover:hover {
+    box-shadow: var(--shadow-elevated);
+    @apply border-primary/20;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.25s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.25s ease-out;
+  }
+
+  .page-container {
+    @apply max-w-6xl mx-auto space-y-6 animate-slide-up;
+  }
+
+  .section-heading {
+    @apply font-display text-base font-semibold text-foreground tracking-tight;
+  }
+
+  .stat-card {
+    @apply elevated-card p-5 flex flex-col gap-1;
+  }
+
+  .stat-value {
+    @apply font-display text-2xl font-bold text-foreground tabular-nums;
+  }
+
+  .stat-label {
+    @apply text-xs text-muted-foreground font-medium uppercase tracking-wide;
+  }
+
+  .gradient-primary {
+    @apply bg-primary;
+  }
+
+  .latex-editor[data-empty="true"]::before {
+    content: attr(data-placeholder);
+    @apply text-muted-foreground pointer-events-none;
+  }
+
+  .latex-chip {
+    @apply inline-block align-middle rounded px-1 cursor-pointer transition-colors;
+  }
+  .latex-chip:hover {
+    @apply bg-primary/10 ring-1 ring-primary/30;
+  }
+
+  /* ============================================
+     STAFF / COORDENAÇÃO — editorial design system
+     ============================================ */
+  .staff-reveal {
+    opacity: 0;
+    animation: staffReveal 600ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  .staff-hero-number {
+    opacity: 0;
+    animation: staffHeroLand 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 200ms;
+  }
+
+  .staff-bar-fill {
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: staffBarFill 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .staff-rule {
+    background: linear-gradient(
+      to right,
+      hsl(var(--foreground) / 0.15) 0%,
+      hsl(var(--foreground) / 0.15) 66%,
+      transparent 100%
+    );
+    height: 1px;
+  }
+
+  .staff-editorial-eyebrow {
+    @apply font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  .staff-section-title {
+    @apply font-display text-2xl md:text-3xl font-bold tracking-tight text-foreground;
+  }
+
+  .staff-kicker {
+    @apply font-sans text-sm italic text-muted-foreground/80;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes staffReveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes staffHeroLand {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes staffBarFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ============================================================================
+   TEMA DUOLINGO — escopado em .duo-theme (só a área de Coordenação, /staff).
+   Redefine os tokens HSL para a paleta Duolingo (azul macaw + acentos vivos),
+   cantos grandes e a tipografia arredondada (Nunito + Baloo 2). Como os
+   componentes leem cores via hsl(var(--token)), quase tudo recolore sozinho.
+   Regras sem @layer para vencerem as utilitárias do Tailwind com segurança.
+   ============================================================================ */
+.duo-theme {
+  --background: 0 0% 97%;            /* polar #F7F7F7 */
+  --foreground: 0 0% 29%;           /* eel #4B4B4B */
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 29%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 29%;
+  --primary: 199 92% 54%;           /* macaw #1CB0F6 */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 201 100% 95%;        /* iceberg */
+  --secondary-foreground: 199 80% 32%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;     /* wolf #737373 */
+  --accent: 276 100% 76%;           /* beetle #CE82FF */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 100% 65%;        /* cardinal #FF4B4B */
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;               /* swan #E5E5E5 */
+  --input: 0 0% 90%;
+  --ring: 199 92% 54%;
+  --radius: 1.25rem;
+
+  --success: 94 96% 40%;            /* feather #58CC02 */
+  --success-foreground: 0 0% 100%;
+  --warning: 47 100% 50%;           /* bee #FFC800 */
+  --warning-foreground: 0 0% 20%;
+  --info: 199 92% 54%;
+  --info-foreground: 0 0% 100%;
+
+  /* acentos extras da paleta Duolingo (usados em pílulas/gráficos) */
+  --duo-orange: 35 100% 50%;        /* fox #FF9600 */
+  --duo-purple: 276 100% 76%;       /* beetle */
+
+  /* Bloco-herói: azul profundo (contraste do texto branco ~4.4:1) + sombra 3D */
+  --duo-hero: 201 84% 40%;          /* whale ~#107EBF */
+  --duo-hero-shade: 201 84% 30%;
+
+  --chart-1: 199 92% 54%;
+  --chart-2: 94 96% 40%;
+  --chart-3: 276 100% 76%;
+  --chart-4: 35 100% 50%;
+  --chart-5: 47 100% 50%;
+
+  --sidebar-background: 199 90% 48%;   /* barra lateral azul (texto branco) */
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 0 0% 100%;
+  --sidebar-primary-foreground: 199 92% 54%;
+  --sidebar-accent: 199 92% 42%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 199 92% 42%;
+  --sidebar-ring: 0 0% 100%;
+
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+.dark .duo-theme {
+  --background: 202 27% 11%;         /* midnight #131F24 */
+  --foreground: 0 0% 92%;
+  --card: 200 24% 16%;              /* #202F36 */
+  --card-foreground: 0 0% 92%;
+  --popover: 200 24% 16%;
+  --popover-foreground: 0 0% 92%;
+  --primary: 199 92% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 200 24% 20%;
+  --secondary-foreground: 0 0% 92%;
+  --muted: 200 20% 20%;
+  --muted-foreground: 0 0% 62%;
+  --accent: 276 100% 78%;
+  --accent-foreground: 202 27% 11%;
+  --destructive: 0 90% 66%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 200 18% 24%;
+  --input: 200 18% 24%;
+  --ring: 199 92% 58%;
+
+  --success: 94 70% 50%;
+  --warning: 47 100% 56%;
+  --info: 199 92% 58%;
+
+  --duo-orange: 35 100% 58%;
+  --duo-purple: 276 100% 80%;
+
+  --duo-hero: 201 72% 30%;
+  --duo-hero-shade: 201 72% 20%;
+
+  --chart-1: 199 92% 62%;
+  --chart-2: 94 70% 52%;
+  --chart-3: 276 100% 80%;
+  --chart-4: 35 100% 58%;
+  --chart-5: 47 100% 58%;
+
+  --sidebar-background: 202 30% 9%;
+  --sidebar-foreground: 0 0% 88%;
+  --sidebar-primary: 199 92% 62%;
+  --sidebar-primary-foreground: 202 27% 11%;
+  --sidebar-accent: 200 24% 18%;
+  --sidebar-accent-foreground: 0 0% 95%;
+  --sidebar-border: 200 18% 20%;
+  --sidebar-ring: 199 92% 62%;
+}
+
+/* Tipografia: títulos/números em Baloo 2 (o resto herda Nunito do wrapper) */
+.duo-theme .font-display,
+.duo-theme .staff-section-title,
+.duo-theme .staff-hero-number,
+.duo-theme h1,
+.duo-theme h2,
+.duo-theme h3 {
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif !important;
+}
+
+/* De-editorializa as classes staff-* dentro do tema Duolingo */
+.duo-theme .staff-rule { display: none; }
+.duo-theme .staff-editorial-eyebrow {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: hsl(var(--primary));
+}
+.duo-theme .staff-section-title { letter-spacing: -0.01em; }
+.duo-theme .staff-kicker { font-style: normal; }
+
+/* Cartão Duolingo — cantos grandes + borda inferior "3D" */
+.duo-theme .duo-card,
+.duo-theme .elevated-card {
+  background-color: hsl(var(--card));
+  border: 2px solid hsl(var(--border));
+  border-bottom-width: 4px;
+  border-radius: 1.5rem;
+  box-shadow: none;
+}
+
+/* Pílula/indicador Duolingo */
+.duo-theme .duo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--border));
+  border-bottom-width: 3px;
+  padding: 0.5rem 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Chavinha (tabs) — pills gordinhas, ativa em azul com sombra "3D" */
+.duo-theme [role="tablist"] {
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  padding: 0.3rem;
+  height: auto;
+}
+.duo-theme [role="tab"] {
+  border-radius: 9999px;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-weight: 700;
+}
+.duo-theme [role="tab"][data-state="active"] {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 3px 0 hsl(var(--primary) / 0.45);
+}
+
+/* ── Kit de riqueza Duolingo (só em .duo-theme) ─────────────────────────────
+   O que separa "tema trocado" de identidade: objetos táteis + ilustrados. */
+
+/* Icon-tile: quadradinho colorido "candy" (topo claro + base escura por dentro),
+   glifo branco no centro. A cor de fundo é setada inline por token. */
+.duo-theme .duo-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+  color: #fff;
+  flex: none;
+  box-shadow: inset 0 -0.18em 0 rgba(0, 0, 0, 0.16), inset 0 0.12em 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Bloco-herói (cockpit): fundo azul profundo + borda inferior grossa "3D". */
+.duo-theme .duo-hero {
+  background-color: hsl(var(--duo-hero));
+  border: 2px solid hsl(var(--duo-hero-shade));
+  border-bottom-width: 6px;
+  border-radius: 1.75rem;
+  color: #fff;
+}
+.duo-theme .duo-hero-tile {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-bottom-width: 4px;
+  border-radius: 1.1rem;
+}
+
+/* Fileira chunky: card gordinho com base "3D" e leve levantada no hover. */
+.duo-theme .duo-row {
+  background-color: hsl(var(--card));
+  border: 2px solid hsl(var(--border));
+  border-bottom-width: 4px;
+  border-radius: 1.1rem;
+  transition: transform 130ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 130ms ease, background-color 130ms ease;
+}
+.duo-theme .duo-row-hover:hover {
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.55);
+  background-color: hsl(var(--secondary) / 0.5);
+}
+
+/* Chip de status PREENCHIDO (cor + rótulo + glifo — nunca cor sozinha). */
+.duo-theme .duo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 9999px;
+  padding: 0.28rem 0.65rem;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #fff;
+  box-shadow: inset 0 -0.12em 0 rgba(0, 0, 0, 0.14);
+}
+
+/* Medalha de ranking (1/2/3). */
+.duo-theme .duo-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 9999px;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #fff;
+  flex: none;
+  box-shadow: inset 0 -0.16em 0 rgba(0, 0, 0, 0.18), inset 0 0.1em 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Barra grossa de progresso (health/acertividade) com ponta arredondada. */
+.duo-theme .duo-bar-track {
+  height: 0.7rem;
+  border-radius: 9999px;
+  background-color: hsl(var(--border));
+  overflow: hidden;
+}
+.duo-theme .duo-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  box-shadow: inset 0 0.14em 0 rgba(255, 255, 255, 0.3);
+  transition: width 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duo-theme .duo-row-hover:hover { transform: none; }
+  .duo-theme .duo-bar-fill { transition: none; }
+}
