@@ -17,7 +17,7 @@ per-class insights: recurring errors, students needing attention, prioritized re
 
 > **Note on data & hosting.** This is a portfolio copy. Seed and demo identities are fictional
 > (fabricated teachers/students, `@escola.exemplo.br`), every secret lives only in `.env` (never
-> committed — see the `.env.example` files), and internal deployment runbooks were removed. The
+> committed), and internal deployment runbooks were removed. The
 > hosted cloud backend (Supabase) has been **decommissioned**, so there is no live demo — the code
 > and this document stand on their own. No real personal data or credentials are present in this
 > repository or its history.
@@ -49,7 +49,7 @@ and [`CHANGELOG.md`](CHANGELOG.md) for the pivot history (digital → physical-w
 
 ```bash
 npm install
-cp .env.example .env          # VITE_API_BASE_URL, VITE_SUPABASE_* (your own Supabase project)
+# create .env — VITE_API_BASE_URL, VITE_SUPABASE_* (your own Supabase project)
 npm run dev                   # http://localhost:8080
 ```
 
@@ -58,13 +58,12 @@ npm run dev                   # http://localhost:8080
 ```bash
 python -m venv .venv && . .venv/Scripts/activate   # or bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # OPENAI_API_KEY, DATABASE_URL, SUPABASE_* (see below)
+# create .env — OPENAI_API_KEY, DATABASE_URL, SUPABASE_* (see below)
 python -m uvicorn main:app --reload --port 8000    # docs at http://localhost:8000/docs
 ```
 
 The front reads its config from `avaliei/.env` (`VITE_*`), the back from `Avaliei_AI/.env`
-(`OPENAI_API_KEY`, `DATABASE_URL`, `API_SECRET_KEY`, `SUPABASE_*`). Both `.env.example` files
-document every variable; a Supabase project (schema in `setup_novo_supabase.sql`) is required to run
+(`OPENAI_API_KEY`, `DATABASE_URL`, `API_SECRET_KEY`, `SUPABASE_*`). Both apps validate their environment at startup; a Supabase project (schema in `setup_novo_supabase.sql`) is required to run
 the full stack.
 
 ## Testing

@@ -17,7 +17,7 @@ turma: erros recorrentes, alunos em atenção, recomendações priorizadas.
 
 > **Sobre dados e hospedagem.** Este é um repositório de portfólio. As identidades de seed e demo
 > são fictícias (professores/alunos inventados, `@escola.exemplo.br`), todo segredo vive apenas no
-> `.env` (nunca versionado — veja os arquivos `.env.example`), e runbooks internos de deploy foram
+> `.env` (nunca versionado), e runbooks internos de deploy foram
 > removidos. O backend de nuvem (Supabase) foi **desativado**, então não há demo ao vivo — o código
 > e este documento se sustentam sozinhos. Nenhum dado pessoal real ou credencial está presente neste
 > repositório ou no seu histórico.
@@ -49,7 +49,7 @@ e [`CHANGELOG.md`](CHANGELOG.md) para o histórico do pivô (digital → físico
 
 ```bash
 npm install
-cp .env.example .env          # VITE_API_BASE_URL, VITE_SUPABASE_* (seu próprio projeto Supabase)
+# create .env — VITE_API_BASE_URL, VITE_SUPABASE_* (seu próprio projeto Supabase)
 npm run dev                   # http://localhost:8080
 ```
 
@@ -58,12 +58,12 @@ npm run dev                   # http://localhost:8080
 ```bash
 python -m venv .venv && . .venv/Scripts/activate   # ou bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # OPENAI_API_KEY, DATABASE_URL, SUPABASE_* (veja abaixo)
+# create .env — OPENAI_API_KEY, DATABASE_URL, SUPABASE_* (veja abaixo)
 python -m uvicorn main:app --reload --port 8000    # docs em http://localhost:8000/docs
 ```
 
 O front lê a config de `avaliei/.env` (`VITE_*`), o back de `Avaliei_AI/.env` (`OPENAI_API_KEY`,
-`DATABASE_URL`, `API_SECRET_KEY`, `SUPABASE_*`). Os dois `.env.example` documentam todas as variáveis;
+`DATABASE_URL`, `API_SECRET_KEY`, `SUPABASE_*`). Os dois apps validam o ambiente no boot;
 um projeto Supabase (schema em `setup_novo_supabase.sql`) é necessário pra rodar o stack completo.
 
 ## Testes
